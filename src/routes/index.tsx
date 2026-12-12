@@ -102,7 +102,7 @@ const IMG_DISCIPLINA =
 const NAV_LINKS = [
   { href: '#quien-soy', label: 'Quién soy' },
   { href: '#servicios', label: 'Qué hago' },
-  { href: '#contenido', label: 'Contenido' },
+  { href: '#atletas', label: 'EliteX · Atletas' }, { href: '#contenido', label: 'Contenido' },
   { href: '#preguntas-frecuentes', label: 'Preguntas frecuentes' },
   { href: '#contacto', label: 'Contacto' },
 ]
@@ -151,7 +151,7 @@ function App() {
       <Hero />
       <QuienSoy />
       <Servicios />
-      <Contenido />
+      <Atletas />      <Contenido />
       <Quote />
       <PreguntasFrecuentes />
       <Contacto />
@@ -479,7 +479,7 @@ function QuotePoint({
   )
 }
 
-function PreguntasFrecuentes() { const preguntas = [ { pregunta: "¿Ofreces asesoría financiera en Houston y Katy?", respuesta: "Sí. Acompaño a familias en Houston y Katy, Texas, con asesorías 1:1 para organizar sus finanzas, proteger a su familia y planificar su retiro e inversiones según sus metas." }, { pregunta: "¿La llamada inicial tiene algún costo?", respuesta: "No. La llamada inicial es sin ningún costo y sin compromiso: conversamos sobre tu situación, tus metas y los próximos pasos que podrían tener sentido para ti." }, { pregunta: "¿Qué es un seguro de vida a término?", respuesta: "Es una cobertura de seguro de vida por un período determinado. En la asesoría revisamos si encaja con tu familia, y el monto y el plazo adecuados según tu presupuesto y tus responsabilidades." }, { pregunta: "¿Cómo empiezo un plan de retiro?", respuesta: "Empezamos revisando tu situación actual, tu edad, tus metas y tu horizonte de tiempo. Con eso armamos un plan paso a paso y lo ajustamos a medida que cambia tu vida." }, { pregunta: "¿También me puedes orientar sobre inversiones?", respuesta: "Sí, te oriento de forma educativa sobre opciones de inversión y cómo se relacionan con tus metas y tu tolerancia al riesgo, sin promesas de resultados." }, { pregunta: "¿Tengo que comprometerme a contratar algo?", respuesta: "No. La asesoría inicial es sin ningún costo y no te obliga a contratar ningún producto. Tú decides si quieres avanzar y con qué." }, ]; return ( <section id="preguntas-frecuentes" className="mx-auto max-w-6xl px-6 py-20"> <SectionKicker>Preguntas frecuentes</SectionKicker> <h2 className="mt-4 font-serif text-3xl font-semibold sm:text-4xl">Preguntas frecuentes</h2> <div className="mt-10 grid gap-6 md:grid-cols-2"> {preguntas.map((item) => ( <article key={item.pregunta} className="rounded-lg border border-border bg-card p-6"> <h3 className="font-serif text-xl font-semibold">{item.pregunta}</h3> <p className="mt-3 text-muted-foreground">{item.respuesta}</p> </article> ))} </div> </section> ) } function NewsletterForm() {
+function PreguntasFrecuentes() { const preguntas = [ { pregunta: "¿Ofreces asesoría financiera en Houston y Katy?", respuesta: "Sí. Acompaño a familias en Houston y Katy, Texas, con asesorías 1:1 para organizar sus finanzas, proteger a su familia y planificar su retiro e inversiones según sus metas." }, { pregunta: "¿La llamada inicial tiene algún costo?", respuesta: "No. La llamada inicial es sin ningún costo y sin compromiso: conversamos sobre tu situación, tus metas y los próximos pasos que podrían tener sentido para ti." }, { pregunta: "¿Qué es un seguro de vida a término?", respuesta: "Es una cobertura de seguro de vida por un período determinado. En la asesoría revisamos si encaja con tu familia, y el monto y el plazo adecuados según tu presupuesto y tus responsabilidades." }, { pregunta: "¿Cómo empiezo un plan de retiro?", respuesta: "Empezamos revisando tu situación actual, tu edad, tus metas y tu horizonte de tiempo. Con eso armamos un plan paso a paso y lo ajustamos a medida que cambia tu vida." }, { pregunta: "¿También me puedes orientar sobre inversiones?", respuesta: "Sí, te oriento de forma educativa sobre opciones de inversión y cómo se relacionan con tus metas y tu tolerancia al riesgo, sin promesas de resultados." }, { pregunta: "¿Tengo que comprometerme a contratar algo?", respuesta: "No. La asesoría inicial es sin ningún costo y no te obliga a contratar ningún producto. Tú decides si quieres avanzar y con qué." }, { pregunta: "¿Cómo trabajas la nutrición para atletas?", respuesta: "Como parte de un plan integral del deportista: hábitos de alimentación y disciplina diaria acordes con su rutina, junto a su agencia, sus finanzas y su vida después del deporte. Es orientación general, sin promesas de resultados deportivos ni de salud, y no sustituye la orientación de profesionales de la salud. Puedes conocer más en EliteX Pro (elitexpro.com) o escribirme por WhatsApp." }, { pregunta: "¿Qué hace tu agencia para el futbolista o deportista?", respuesta: "Acompaño al futbolista y al deportista a ordenar decisiones de su carrera y su representación, y a conectarlas con su nutrición, sus finanzas y su vida después del deporte, en conjunto con EliteX Pro, la entrada a la agencia en elitexpro.com. Empezamos con una asesoría sin ningún costo y sin compromiso, sin promesas de resultados deportivos ni de ingresos." } ]; return ( <section id="preguntas-frecuentes" className="mx-auto max-w-6xl px-6 py-20"> <SectionKicker>Preguntas frecuentes</SectionKicker> <h2 className="mt-4 font-serif text-3xl font-semibold sm:text-4xl">Preguntas frecuentes</h2> <div className="mt-10 grid gap-6 md:grid-cols-2"> {preguntas.map((item) => ( <article key={item.pregunta} className="rounded-lg border border-border bg-card p-6"> <h3 className="font-serif text-xl font-semibold">{item.pregunta}</h3> <p className="mt-3 text-muted-foreground">{item.respuesta}</p> </article> ))} </div> </section> ) } function NewsletterForm() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
@@ -616,5 +616,93 @@ function SiteFooter() {
         </p>
       </div>
     </footer>
+  )
+}
+
+const ATLETAS = [
+  {
+    Icon: Briefcase,
+    title: 'Agencia y representación del deportista',
+    body: 'EliteX Pro es la entrada a la agencia: acompañamiento para ordenar decisiones de carrera, representación y próximos pasos del futbolista y del deportista, con criterio y sin letra pequeña.',
+  },
+  {
+    Icon: Dumbbell,
+    title: 'Nutrición para atletas',
+    body: 'Hábitos de alimentación y disciplina diaria pensados para la rutina del atleta, como parte de un plan integral y sin promesas de resultados.',
+  },
+  {
+    Icon: PiggyBank,
+    title: 'Finanzas del deportista',
+    body: 'Organizar ingresos, deudas y protección familiar durante la carrera, empezando con una asesoría sin ningún costo y sin compromiso.',
+  },
+  {
+    Icon: GraduationCap,
+    title: 'Vida después del deporte',
+    body: 'Preparar desde hoy la transición fuera de la cancha: formación, metas y una estructura financiera para la siguiente etapa.',
+  },
+]
+
+function Atletas() {
+  return (
+    <section id="atletas" className="border-b border-border bg-primary text-primary-foreground">
+      <div className="mx-auto max-w-6xl px-6 py-20">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
+          Nutrición y agencia para atletas · EliteX Pro
+        </p>
+        <h2 className="mt-4 max-w-3xl font-serif text-3xl font-semibold sm:text-4xl">
+          Agencia, nutrición y finanzas: un solo sistema para el deportista.
+        </h2>
+        <p className="mt-4 max-w-2xl text-primary-foreground/80">
+          Soy Juan Fuenmayor y, junto a EliteX Pro, conecto la agencia y
+          representación del deportista con la nutrición para atletas, las
+          finanzas y la vida después del deporte. Todo en conjunto, dentro y
+          fuera de la cancha.
+        </p>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {ATLETAS.map(({ Icon, title, body }) => (
+            <article
+              key={title}
+              className="rounded-lg border border-primary-foreground/15 bg-primary-foreground/5 p-6"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gold/15 text-gold">
+                <Icon className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 font-serif text-lg font-semibold">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-primary-foreground/70">
+                {body}
+              </p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-10 flex flex-wrap gap-4">
+          <Button
+            asChild
+            size="lg"
+            className="bg-gold text-primary hover:bg-gold/90"
+          >
+            <a href={ELITEXPRO_URL} target="_blank" rel="noreferrer">
+              <Briefcase className="h-4 w-4" />
+              Entrar a la agencia en EliteX Pro
+            </a>
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+          >
+            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+              <MessageCircle className="h-4 w-4" />
+              Asesoría sin ningún costo por WhatsApp
+            </a>
+          </Button>
+        </div>
+        <p className="mt-8 max-w-3xl text-xs leading-relaxed text-primary-foreground/60">
+          Contenido educativo e informativo general. No promete resultados
+          deportivos, de salud ni de ingresos, y no sustituye la orientación
+          de profesionales de la salud.
+        </p>
+      </div>
+    </section>
   )
 }
