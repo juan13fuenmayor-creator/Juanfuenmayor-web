@@ -12,7 +12,6 @@ import {
   PiggyBank,
   GraduationCap,
   Calendar,
-  MapPin,
   Dumbbell,
   Briefcase,
   Clock,
@@ -83,7 +82,7 @@ const subscribeLead = createServerFn({ method: 'POST' })
   })
 
 const WHATSAPP_URL =
-  'https://wa.me/17867247937?text=Quiero%20mi%20asesor%C3%ADa%20gratuita'
+  'https://wa.me/17867247937?text=Quiero%20mi%20asesor%C3%ADa%20sin%20ning%C3%BAn%20costo'
 const CALENDLY_URL = 'https://calendly.com/juan13fuenmayor/1hour'
 const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@juanfuenmayor'
 const YOUTUBE_UPLOADS_EMBED =
@@ -92,7 +91,7 @@ const INSTAGRAM_URL = 'https://instagram.com/juanfuenmayor13'
 const TIKTOK_URL = 'https://www.tiktok.com/@juanfuenmayor13'
 const FACEBOOK_URL = 'https://facebook.com/256715287520182'
 const LINKEDIN_URL = 'https://www.linkedin.com/in/juan-fuenmayor-455b3713b'
-const LEVEL5X_URL = 'https://level5x.com/'
+const ELITEXPRO_URL = 'https://www.elitexpro.com'
 const IMG_PORTRAIT =
   'https://assets.macaly-user-data.dev/cr0nu8qrnga7m5w5suxn20hi/y48z4bxlpjkuolomo9rr9h8e/37ah32vmb7t6tSxer82PE/juan-podcast-flaYWf18.png'
 const IMG_BRAND =
@@ -104,7 +103,7 @@ const NAV_LINKS = [
   { href: '#quien-soy', label: 'Quién soy' },
   { href: '#servicios', label: 'Qué hago' },
   { href: '#contenido', label: 'Contenido' },
-  { href: '#level5x', label: 'LEVEL5X' },
+  { href: '#preguntas-frecuentes', label: 'Preguntas frecuentes' },
   { href: '#contacto', label: 'Contacto' },
 ]
 
@@ -154,7 +153,7 @@ function App() {
       <Servicios />
       <Contenido />
       <Quote />
-      <Level5x />
+      <PreguntasFrecuentes />
       <Contacto />
       <SiteFooter />
     </div>
@@ -235,7 +234,7 @@ function Hero() {
             >
               <a href={CALENDLY_URL} target="_blank" rel="noreferrer">
                 <Calendar className="h-4 w-4" />
-                Agenda una asesoría gratis
+                Agenda una asesoría sin ningún costo
               </a>
             </Button>
           </div>
@@ -248,8 +247,8 @@ function Hero() {
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-6 py-8 sm:grid-cols-4">
           <StatCard value="26" label="años de carrera profesional" />
           <StatCard value="11" label="años en la Selección de Venezuela" />
-          <StatCard value="$49" label="LEVEL5X · 19 de septiembre" accent />
-          <StatCard value="15 min" label="asesoría inicial, sin costo" />
+          <StatCard value="Houston" label="y Katy, Texas" accent />
+          <StatCard value="15 min" label="asesoría inicial, sin ningún costo" />
         </div>
       </div>
     </section>
@@ -303,14 +302,10 @@ function QuienSoy() {
             Aquí comparto lo que aprendí en la cancha y cómo lo aplico hoy para
             ayudar a familias a proteger su futuro financiero: protección de
             ingresos, manejo de deudas y educación financiera real, sin letra
-            pequeña. También comparto tarima en{' '}
-            <a href={LEVEL5X_URL} target="_blank" rel="noreferrer" className="text-foreground underline underline-offset-4 hover:text-gold">
-              LEVEL5X
-            </a>{' '}
-            hablando de Sports Business &amp; Leadership.
+            pequeña.
           </p>
           <p>
-            Si quieres una asesoría financiera gratuita, sin costo y sin
+            Si quieres una asesoría financiera sin ningún costo y sin
             compromiso, escríbeme por WhatsApp.
           </p>
         </div>
@@ -484,45 +479,7 @@ function QuotePoint({
   )
 }
 
-function Level5x() {
-  return (
-    <section id="level5x" className="border-y border-border bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-4xl px-6 py-20 text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
-          Evento en vivo
-        </p>
-        <h2 className="mt-4 font-serif text-3xl font-semibold sm:text-4xl">
-          LEVEL5X — Houston
-        </h2>
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-primary-foreground/75">
-          <span className="inline-flex items-center gap-1.5">
-            <Calendar className="h-4 w-4" />
-            Sábado 19 de septiembre, 2026 · 10:00 a.m. – 4:00 p.m.
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <MapPin className="h-4 w-4" />
-            Houston, TX
-          </span>
-        </div>
-        <p className="mx-auto mt-6 max-w-xl text-primary-foreground/80">
-          Un día completo con operadores reales de cuatro industrias. Voy a
-          hablar de <span className="text-primary-foreground">Sports Business &amp; Leadership</span>,
-          junto a Victoria Kauam.
-        </p>
-        <p className="mt-6 font-serif text-4xl font-semibold text-gold">
-          $49 <span className="font-sans text-base font-normal text-primary-foreground/70">por persona</span>
-        </p>
-        <Button asChild size="lg" className="mt-6 bg-gold text-primary hover:bg-gold/90">
-          <a href={LEVEL5X_URL} target="_blank" rel="noreferrer">
-            Reserva tu lugar →
-          </a>
-        </Button>
-      </div>
-    </section>
-  )
-}
-
-function NewsletterForm() {
+function PreguntasFrecuentes() { const preguntas = [ { pregunta: "¿Ofreces asesoría financiera en Houston y Katy?", respuesta: "Sí. Acompaño a familias en Houston y Katy, Texas, con asesorías 1:1 para organizar sus finanzas, proteger a su familia y planificar su retiro e inversiones según sus metas." }, { pregunta: "¿La llamada inicial tiene algún costo?", respuesta: "No. La llamada inicial es sin ningún costo y sin compromiso: conversamos sobre tu situación, tus metas y los próximos pasos que podrían tener sentido para ti." }, { pregunta: "¿Qué es un seguro de vida a término?", respuesta: "Es una cobertura de seguro de vida por un período determinado. En la asesoría revisamos si encaja con tu familia, y el monto y el plazo adecuados según tu presupuesto y tus responsabilidades." }, { pregunta: "¿Cómo empiezo un plan de retiro?", respuesta: "Empezamos revisando tu situación actual, tu edad, tus metas y tu horizonte de tiempo. Con eso armamos un plan paso a paso y lo ajustamos a medida que cambia tu vida." }, { pregunta: "¿También me puedes orientar sobre inversiones?", respuesta: "Sí, te oriento de forma educativa sobre opciones de inversión y cómo se relacionan con tus metas y tu tolerancia al riesgo, sin promesas de resultados." }, { pregunta: "¿Tengo que comprometerme a contratar algo?", respuesta: "No. La asesoría inicial es sin ningún costo y no te obliga a contratar ningún producto. Tú decides si quieres avanzar y con qué." }, ]; return ( <section id="preguntas-frecuentes" className="mx-auto max-w-6xl px-6 py-20"> <SectionKicker>Preguntas frecuentes</SectionKicker> <h2 className="mt-4 font-serif text-3xl font-semibold sm:text-4xl">Preguntas frecuentes</h2> <div className="mt-10 grid gap-6 md:grid-cols-2"> {preguntas.map((item) => ( <article key={item.pregunta} className="rounded-lg border border-border bg-card p-6"> <h3 className="font-serif text-xl font-semibold">{item.pregunta}</h3> <p className="mt-3 text-muted-foreground">{item.respuesta}</p> </article> ))} </div> </section> ) } function NewsletterForm() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
@@ -620,7 +577,7 @@ function Contacto() {
         </Button>
       </div>
       <p className="mt-3 max-w-xl text-muted-foreground">
-        15 minutos, sin costo y sin compromiso. O agenda directo aquí abajo:
+        15 minutos, sin ningún costo y sin compromiso. O agenda directo aquí abajo:
       </p>
       <div className="mt-8">
         <NewsletterForm />
@@ -655,7 +612,7 @@ function SiteFooter() {
           recomendación de ningún producto específico.
         </p>
         <p className="mt-4 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Juan Fuenmayor. Todos los derechos reservados.
+          © {new Date().getFullYear()} Juan Fuenmayor. Todos los derechos reservados. <a href={ELITEXPRO_URL} target="_blank" rel="noreferrer" className="underline">EliteX Pro</a> · <a href="https://www.juanfuenmayor.com" className="underline">Finanza con Propósito</a>
         </p>
       </div>
     </footer>
