@@ -109,26 +109,55 @@ details.waiver summary{cursor:pointer;font-weight:800;color:var(--gold2);font-si
 details.waiver ol{padding-left:20px;margin-top:14px}
 details.waiver li{margin-bottom:10px;color:#e6e2d4}
 .deadline-banner{background:var(--gold);color:var(--navy);border-radius:12px;padding:18px 22px;font-weight:800;margin-bottom:26px;font-size:1.05rem}
+.view{display:none}
+.view.active{display:block}
+nav a.active{color:var(--gold2);border-bottom:3px solid var(--gold);padding-bottom:3px}
+.strip-wrap{max-width:1180px;margin:0 auto;padding:30px 6vw 0}
+.strip-wrap .sponsor-strip{margin:0}
+.view>section{padding-top:44px}
+.home-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.home-links a{display:block;background:var(--navy2);border:1px solid #26386b;border-top:4px solid var(--gold);border-radius:14px;padding:22px;color:var(--cream);text-decoration:none;font-weight:900;font-size:1.08rem}
+.home-links a:hover{border-color:var(--gold)}
+.home-links a span{display:block;color:var(--mut);font-weight:600;font-size:.9rem;margin-top:6px}
+.waiver-sign{background:#0a1633;border:2px solid var(--gold);border-radius:14px;padding:24px;margin:22px 0}
+.waiver-sign h3{color:var(--gold2);margin-bottom:8px}
+.waiver-sign p{color:#e6e2d4;margin-bottom:14px}
+.waiver-sign a{font-weight:800}
+.sig-wrap{background:#fff;border-radius:10px;padding:8px;margin:8px 0}
+#sigPad{display:block;width:100%;height:170px;touch-action:none;cursor:crosshair;background:#fff;border-radius:6px}
+.sig-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.clear-sig{background:transparent;color:#ff9db0;border:1.5px solid #7a2438;border-radius:8px;padding:9px 16px;cursor:pointer;font-weight:800}
+.download-sig{background:transparent;color:var(--gold2);border:1.5px solid var(--gold);border-radius:8px;padding:9px 16px;cursor:pointer;font-weight:800}
+.download-sig:disabled{opacity:.4;cursor:not-allowed}
+.accept-row{display:flex;gap:12px;align-items:flex-start;background:var(--navy2);border:1px solid #33477f;border-radius:10px;padding:16px;margin:14px 0}
+.accept-row input{width:24px;height:24px;flex:0 0 24px;margin-top:2px;accent-color:var(--gold)}
+.accept-row label{color:#fff;font-size:.98rem;margin:0}
+.waiver-status{font-weight:800;color:var(--gold2);margin-top:10px}
+.waiver-status.ok{color:var(--green)}
+.paybtn.locked{background:#33477f;color:#c9d4f2;cursor:not-allowed}
+.step-label{font-weight:900;color:var(--gold2);text-transform:uppercase;letter-spacing:1px;font-size:.82rem;margin:22px 0 8px}
 footer{background:#060f26;border-top:3px solid var(--gold);padding:44px 6vw;text-align:center}
 footer img.logo{height:56px;border-radius:8px;background:#fff;margin-bottom:14px}
 footer p{color:var(--mut)}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.hero-img{min-height:52vh;order:-1;border-left:0;border-bottom:5px solid var(--gold)}.grid{grid-template-columns:1fr}.team-row{grid-template-columns:34px 1fr 1fr}.del{grid-column:2/4}nav{gap:10px}nav a.hide{display:none}}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero-img{min-height:52vh;order:-1;border-left:0;border-bottom:5px solid var(--gold)}.grid{grid-template-columns:1fr}.team-row{grid-template-columns:34px 1fr 1fr}.del{grid-column:2/4}nav{gap:10px}nav a{font-size:.85rem}}
 </style>
 </head>
 <body>
 <header>
   <img class="logo" src="vkz-logo.jpg" alt="VKZ Publicidad">
-  <div class="brand">KATY PREMIER SOCCER CUP<small data-i18n="org">Organiza: VKZ Publicidad</small></div>
+  <div class="brand"><a href="#/inicio" style="color:inherit;text-decoration:none">KATY PREMIER SOCCER CUP</a><small data-i18n="org">Organiza: VKZ Publicidad</small></div>
   <nav>
-    <a href="#torneo" class="hide" data-i18n="nav1">El torneo</a>
-    <a href="#categorias" class="hide" data-i18n="nav2">Categorías</a>
-    <a href="#reglas" class="hide" data-i18n="nav5">Reglas y edades</a>
-    <a href="#inscripcion" data-i18n="nav3">Inscripción</a>
-    <a href="#patrocinantes" class="hide" data-i18n="nav4">Patrocinantes</a>
+    <a href="#/inicio" data-route="inicio" data-i18n="nav0">Inicio</a>
+    <a href="#/torneo" data-route="torneo" data-i18n="nav1">El torneo</a>
+    <a href="#/categorias" data-route="categorias" data-i18n="nav2">Categorías</a>
+    <a href="#/reglas" data-route="reglas" data-i18n="nav5">Reglas y edades</a>
+    <a href="#/inscripcion" data-route="inscripcion" data-i18n="nav3">Inscripción</a>
+    <a href="#/patrocinantes" data-route="patrocinantes" data-i18n="nav4">Patrocinantes</a>
     <div class="lang"><button id="btn-es" class="on" onclick="setLang('es')">ES</button><button id="btn-en" onclick="setLang('en')">EN</button></div>
   </nav>
 </header>
 
+<div class="view" data-view="inicio" id="view-inicio">
 <div class="hero">
   <div class="hero-txt">
     <div class="kicker" data-i18n="kicker">Elite Youth Showcase · Katy, Texas</div>
@@ -137,7 +166,7 @@ footer p{color:var(--mut)}
     <p class="tag" data-i18n="tag">Donde el talento se encuentra con la oportunidad.</p>
     <p data-i18n="venue">📍 British International School Katy, Texas · U7–U19 masculino y femenino</p>
     <p data-i18n="presented">Presentado por <b>Juan Fuenmayor</b>, exjugador de la Selección de Venezuela. Organiza <b>VKZ Publicidad</b>.</p>
-    <div><a class="cta" href="#inscripcion" data-i18n="cta1">Registra tu academia</a></div>
+    <div><a class="cta" href="#/inscripcion" data-i18n="cta1">Registra tu academia</a></div>
   </div>
   <div class="hero-img" role="img" aria-label="Juan Fuenmayor entrando a la cancha con niños"></div>
 </div>
@@ -148,7 +177,52 @@ footer p{color:var(--mut)}
   <div><b>18</b><span data-i18n="s3">Campeones</span></div>
   <div><b>U7–U19</b><span data-i18n="s4">Masculino y femenino</span></div>
 </div>
+<div class="strip-wrap">
+<div class="sponsor-strip" aria-label="Patrocinantes">
+    <div class="sponsor-strip-head">
+      <div><h3 data-i18n="strip_title">Patrocinantes <span class="gold">confirmados</span></h3>
+      <p data-i18n="strip_sub">Las marcas que ya apoyan el torneo, visibles donde cada academia se inscribe.</p></div>
+      <a href="#/patrocinantes" data-i18n="strip_cta">Quiero patrocinar →</a>
+    </div>
+    <div class="sponsor-layout">
+      <div><div class="sponsor-label" data-i18n="strip_fixed">Presentador principal</div><div class="sponsor-fixed sponsors-fixed"></div></div>
+      <div><div class="sponsor-label" data-i18n="strip_rotating">También apoyan</div>
+        <div class="sponsor-carousel"><div class="sponsor-track sponsors-rotating"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
 
+<section>
+  <h2 data-i18n="home_title">Explora el <span class="gold">torneo</span></h2>
+  <p class="sub" data-i18n="home_sub">Cada sección tiene su propia página. Elige por dónde empezar:</p>
+  <div class="home-links">
+    <a href="#/torneo"><span data-i18n="nav1">El torneo</span><span data-i18n="home_torneo">Formato, horario, sede y academias confirmadas</span></a>
+    <a href="#/categorias"><span data-i18n="nav2">Categorías</span><span data-i18n="home_cat">Bandas de edad y precios por equipo</span></a>
+    <a href="#/reglas"><span data-i18n="nav5">Reglas y edades</span><span data-i18n="home_reglas">Edades, reglas, reembolso, clima y waiver</span></a>
+    <a href="#/inscripcion"><span data-i18n="nav3">Inscripción</span><span data-i18n="home_insc">Registra tu academia, firma el waiver y paga</span></a>
+    <a href="#/patrocinantes"><span data-i18n="nav4">Patrocinantes</span><span data-i18n="home_patr">Planes para tu marca y patrocinantes confirmados</span></a>
+  </div>
+</section>
+</div>
+
+
+<div class="view" data-view="torneo" id="view-torneo">
+<div class="strip-wrap">
+<div class="sponsor-strip" aria-label="Patrocinantes">
+    <div class="sponsor-strip-head">
+      <div><h3 data-i18n="strip_title">Patrocinantes <span class="gold">confirmados</span></h3>
+      <p data-i18n="strip_sub">Las marcas que ya apoyan el torneo, visibles donde cada academia se inscribe.</p></div>
+      <a href="#/patrocinantes" data-i18n="strip_cta">Quiero patrocinar →</a>
+    </div>
+    <div class="sponsor-layout">
+      <div><div class="sponsor-label" data-i18n="strip_fixed">Presentador principal</div><div class="sponsor-fixed sponsors-fixed"></div></div>
+      <div><div class="sponsor-label" data-i18n="strip_rotating">También apoyan</div>
+        <div class="sponsor-carousel"><div class="sponsor-track sponsors-rotating"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
 <section id="torneo">
   <h2 data-i18n="t_title">El <span class="gold">torneo</span></h2>
   <p class="sub" data-i18n="t_sub">Dos días de fútbol de alto nivel en Katy: 3 partidos garantizados por equipo, final para cada bracket y premiación el domingo en la tarde.</p>
@@ -174,6 +248,24 @@ footer p{color:var(--mut)}
   </div>
 </section>
 
+</div>
+
+<div class="view" data-view="categorias" id="view-categorias">
+<div class="strip-wrap">
+<div class="sponsor-strip" aria-label="Patrocinantes">
+    <div class="sponsor-strip-head">
+      <div><h3 data-i18n="strip_title">Patrocinantes <span class="gold">confirmados</span></h3>
+      <p data-i18n="strip_sub">Las marcas que ya apoyan el torneo, visibles donde cada academia se inscribe.</p></div>
+      <a href="#/patrocinantes" data-i18n="strip_cta">Quiero patrocinar →</a>
+    </div>
+    <div class="sponsor-layout">
+      <div><div class="sponsor-label" data-i18n="strip_fixed">Presentador principal</div><div class="sponsor-fixed sponsors-fixed"></div></div>
+      <div><div class="sponsor-label" data-i18n="strip_rotating">También apoyan</div>
+        <div class="sponsor-carousel"><div class="sponsor-track sponsors-rotating"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
 <section id="categorias">
   <h2 data-i18n="cat_title">Categorías e <span class="gold">inscripción</span></h2>
   <p class="sub" data-i18n="cat_sub">Precio por equipo + cargo por procesamiento de tarjeta. Cupos limitados por bracket: el cupo se asegura con el pago.</p>
@@ -185,6 +277,24 @@ footer p{color:var(--mut)}
 </section>
 
 
+</div>
+
+<div class="view" data-view="reglas" id="view-reglas">
+<div class="strip-wrap">
+<div class="sponsor-strip" aria-label="Patrocinantes">
+    <div class="sponsor-strip-head">
+      <div><h3 data-i18n="strip_title">Patrocinantes <span class="gold">confirmados</span></h3>
+      <p data-i18n="strip_sub">Las marcas que ya apoyan el torneo, visibles donde cada academia se inscribe.</p></div>
+      <a href="#/patrocinantes" data-i18n="strip_cta">Quiero patrocinar →</a>
+    </div>
+    <div class="sponsor-layout">
+      <div><div class="sponsor-label" data-i18n="strip_fixed">Presentador principal</div><div class="sponsor-fixed sponsors-fixed"></div></div>
+      <div><div class="sponsor-label" data-i18n="strip_rotating">También apoyan</div>
+        <div class="sponsor-carousel"><div class="sponsor-track sponsors-rotating"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
 <section id="reglas">
   <h2 data-i18n="ru_title">Reglas, edades y <span class="gold">fechas clave</span></h2>
   <p class="sub" data-i18n="ru_sub">El torneo se juega por bandas de edad, masculino y femenino. Lee las reglas, la tabla de edades y la política de reembolso antes de inscribir a tu academia.</p>
@@ -312,20 +422,23 @@ footer p{color:var(--mut)}
   </details>
 </section>
 
+</div>
+
+<div class="view" data-view="inscripcion" id="view-inscripcion">
 <section id="inscripcion">
   <h2 data-i18n="reg_title">Registra tu <span class="gold">academia</span></h2>
-  <p class="sub" data-i18n="reg_sub">Agrega cada equipo con su categoría y rama. El total se calcula solo e incluye el cargo por procesamiento de tarjeta. Al final envías el registro por WhatsApp y pagas con tarjeta de forma segura.</p>
+  <p class="sub" data-i18n="reg_sub">Agrega cada equipo con su categoría y rama. El total se calcula solo e incluye el cargo por procesamiento de tarjeta. Firmas electrónicamente el waiver, envías el registro firmado por WhatsApp y pagas con tarjeta de forma segura.</p>
 
   <div class="sponsor-strip" aria-label="Patrocinantes">
     <div class="sponsor-strip-head">
       <div><h3 data-i18n="strip_title">Patrocinantes <span class="gold">confirmados</span></h3>
       <p data-i18n="strip_sub">Las marcas que ya apoyan el torneo, visibles donde cada academia se inscribe.</p></div>
-      <a href="#patrocinantes" data-i18n="strip_cta">Quiero patrocinar →</a>
+      <a href="#/patrocinantes" data-i18n="strip_cta">Quiero patrocinar →</a>
     </div>
     <div class="sponsor-layout">
-      <div><div class="sponsor-label" data-i18n="strip_fixed">Presentador principal</div><div class="sponsor-fixed" id="sponsors-fixed"></div></div>
+      <div><div class="sponsor-label" data-i18n="strip_fixed">Presentador principal</div><div class="sponsor-fixed sponsors-fixed"></div></div>
       <div><div class="sponsor-label" data-i18n="strip_rotating">También apoyan</div>
-        <div class="sponsor-carousel"><div class="sponsor-track" id="sponsors-rotating"></div></div>
+        <div class="sponsor-carousel"><div class="sponsor-track sponsors-rotating"></div></div>
       </div>
     </div>
   </div>
@@ -340,6 +453,39 @@ footer p{color:var(--mut)}
     <div id="teams"></div>
     <button type="button" class="add" onclick="addTeam()" data-i18n="f_add">+ Agregar otro equipo</button>
     <div class="total"><span data-i18n="f_total">Total a pagar</span><span id="total">$0</span><small id="total-detail"></small></div>
+
+    <div class="step-label" data-i18n="w_step">Firma electrónica del waiver</div>
+    <div class="waiver-sign" id="waiver-sign">
+      <h3 data-i18n="w_title">✍️ Firma electrónica — waiver, reglas y reembolso</h3>
+      <p><span data-i18n="w_sub">Antes de pagar, el representante de la academia firma electrónicamente la aceptación del waiver, las reglas del torneo y la política de reembolso/clima. Además se compromete a entregar, hasta el 5 de febrero de 2027, el waiver firmado por el padre, madre o tutor de cada jugador. Lee el texto completo en</span> <a href="#/reglas" data-i18n="w_link">Reglas y edades →</a></p>
+      <div class="grid">
+        <div><label data-i18n="w_name">Nombre completo de quien firma *</label><input id="signerName" placeholder="Nombre y apellido" autocomplete="name"></div>
+        <div><label data-i18n="w_role">Cargo / relación *</label><select id="signerRole">
+          <option value="director" data-i18n="w_r1">Director(a) de la academia</option>
+          <option value="coach" data-i18n="w_r2">Entrenador(a)</option>
+          <option value="parent" data-i18n="w_r3">Padre / madre / tutor legal</option>
+          <option value="other" data-i18n="w_r4">Otro representante autorizado</option>
+        </select></div>
+        <div><label data-i18n="w_photo">Autorización foto/video (se confirma por jugador con los padres)</label><select id="photoChoice">
+          <option value="yes" data-i18n="w_photo_yes">Sí, autorizo</option>
+          <option value="no" data-i18n="w_photo_no">No autorizo</option>
+          <option value="parents" selected data-i18n="w_photo_parents">Lo decide cada padre/madre en su waiver</option>
+        </select></div>
+        <div><label data-i18n="w_date">Fecha y hora de la firma</label><input id="signDate" readonly></div>
+      </div>
+      <label style="margin-top:16px" data-i18n="w_sign_here">Firma aquí con el dedo o el mouse *</label>
+      <div class="sig-wrap"><canvas id="sigPad" width="900" height="220" aria-label="Signature pad"></canvas></div>
+      <div class="sig-actions">
+        <button type="button" class="clear-sig" onclick="clearSignature()" data-i18n="w_clear">Borrar firma</button>
+        <button type="button" class="download-sig" id="downloadSig" onclick="downloadSignedCopy()" disabled data-i18n="w_download">Descargar copia firmada</button>
+      </div>
+      <div class="accept-row">
+        <input type="checkbox" id="waiverAccept">
+        <label for="waiverAccept" data-i18n="w_accept">Acepto electrónicamente el waiver de responsabilidad, consentimiento médico de emergencia y autorización de imagen de VKZPUBLICIDAD, CORP., las reglas del torneo y la política de reembolso/clima publicados en esta página. Entiendo que mi firma electrónica tiene el mismo efecto que una firma en papel y que ningún jugador entra a la cancha sin el waiver firmado por su padre, madre o tutor legal.</label>
+      </div>
+      <div class="waiver-status" id="waiverStatus"></div>
+    </div>
+    <div class="step-label" data-i18n="w_step3">Envía el registro firmado y luego paga</div>
     <button type="button" class="paybtn alt" onclick="sendRegistration()" data-i18n="f_send">Enviar registro por WhatsApp</button>
     <div id="paybuttons"></div>
     <p class="note" data-i18n="f_note">El pago con tarjeta es procesado por Stripe e incluye el cargo por procesamiento de tarjeta (lo paga quien se inscribe). Tu cupo queda confirmado cuando recibimos el pago; si aún no pagas, tu academia queda en lista de espera.</p>
@@ -347,6 +493,24 @@ footer p{color:var(--mut)}
   </form>
 </section>
 
+</div>
+
+<div class="view" data-view="patrocinantes" id="view-patrocinantes">
+<div class="strip-wrap">
+<div class="sponsor-strip" aria-label="Patrocinantes">
+    <div class="sponsor-strip-head">
+      <div><h3 data-i18n="strip_title">Patrocinantes <span class="gold">confirmados</span></h3>
+      <p data-i18n="strip_sub">Las marcas que ya apoyan el torneo, visibles donde cada academia se inscribe.</p></div>
+      <a href="#/patrocinantes" data-i18n="strip_cta">Quiero patrocinar →</a>
+    </div>
+    <div class="sponsor-layout">
+      <div><div class="sponsor-label" data-i18n="strip_fixed">Presentador principal</div><div class="sponsor-fixed sponsors-fixed"></div></div>
+      <div><div class="sponsor-label" data-i18n="strip_rotating">También apoyan</div>
+        <div class="sponsor-carousel"><div class="sponsor-track sponsors-rotating"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
 <section id="patrocinantes">
   <h2 data-i18n="sp_title">Patrocinantes</h2>
   <p class="sub" data-i18n="sp_sub">72 equipos, 126 partidos y cientos de familias en Katy durante dos días. Tu marca en cancha, flyer, página del torneo, redes y premiación.</p>
@@ -365,6 +529,8 @@ footer p{color:var(--mut)}
   </div>
   <p style="margin-top:26px"><a class="cta wa" target="_blank" rel="noopener" href="https://wa.me/17867247937?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20patrocinar%20el%20Katy%20Premier%20Soccer%20Cup" data-i18n="sp_cta">Quiero patrocinar</a></p>
 </section>
+
+</div>
 
 <footer>
   <img class="logo" src="vkz-logo.jpg" alt="VKZ Publicidad">
@@ -416,10 +582,10 @@ function money(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,m
 const BANDS=['U7/U8','U9/U10','U11/U12','U13/U14','U15/U16','U17/U19'];
 function tier(cat){return (cat==='U7/U8'||cat==='U9/U10')?'U7-U10':cat==='U11/U12'?'U11-U12':'U13-U19';}
 const I18N={
-es:{org:"Organiza: VKZ Publicidad",nav1:"El torneo",nav2:"Categorías",nav3:"Inscripción",nav4:"Patrocinantes",nav5:"Reglas y edades",ru_title:'Reglas, edades y <span class="gold">fechas clave</span>',ru_sub:"El torneo se juega por bandas de edad, masculino y femenino. Lee las reglas, la tabla de edades y la política de reembolso antes de inscribir a tu academia.",ru_ages_t:"Edades por fecha de nacimiento",ru_rules_t:"Reglas del torneo (resumen)",ru_refund_t:"Reembolso y clima",ru_waiver_t:"Waiver — responsabilidad, consentimiento médico y foto/video",ru_waiver_sub:"Ningún jugador entra a la cancha sin waiver firmado por su padre, madre o tutor legal (o por el jugador si tiene 18 años o más). La academia entrega los waivers junto con el roster final hasta el 5 de febrero de 2027.",kicker:"Elite Youth Showcase · Katy, Texas",date:"Sábado 13 y domingo 14 de febrero de 2027",tag:"Donde el talento se encuentra con la oportunidad.",venue:"📍 British International School Katy, Texas · U7–U19 masculino y femenino",presented:"Presentado por <b>Juan Fuenmayor</b>, exjugador de la Selección de Venezuela. Organiza <b>VKZ Publicidad</b>.",cta1:"Registra tu academia",s1:"Equipos",s2:"Partidos",s3:"Campeones",s4:"Masculino y femenino",t_title:'El <span class="gold">torneo</span>',t_sub:"Dos días de fútbol de alto nivel en Katy: 3 partidos garantizados por equipo, final para cada bracket y premiación el domingo en la tarde.",c1t:"Formato",c1a:"Bandas U7/U8, U9/U10 y U11/U12: flights Gold y Silver, dos brackets de 4 por rama, cada uno con su final.",c1b:"Bandas U13/U14, U15/U16 y U17/U19: bracket de 4 por rama, 11v11, tiempos de 2×30.",c1c:"3 partidos garantizados + final.",c2t:"Horario",c2a:"Sábado 13: 2 juegos por equipo.",c2b:"Domingo 14 mañana: último juego de ronda.",c2c:"Domingo 14 tarde: finales y premiación.",c3t:"Sede",c3a:"British International School Katy, Texas. Canchas grandes con luces (sintéticas y natural) y canchas para categorías menores.",c4t:"Quién lo organiza",c4a:"VKZ Publicidad, presentado por Juan Fuenmayor: 11 años en la Selección de Venezuela, fútbol profesional en Europa y organizador de Leyendas Vinotinto en Houston y Miami.",cat_title:'Categorías e <span class="gold">inscripción</span>',cat_sub:"Precio por equipo + cargo por procesamiento de tarjeta. Cupos limitados por bracket: el cupo se asegura con el pago.",per:"/ equipo",cat1:"5v5 y 7v7 · Flights Gold y Silver · 3 partidos + final",cat2:"9v9 · Flights Gold y Silver · 3 partidos + final",cat3:"11v11 · 2×30 · 3 partidos + final",reg_title:'Registra tu <span class="gold">academia</span>',reg_sub:"Agrega cada equipo con su banda de edad y rama. Inscripción y pago hasta el 29 de enero de 2027. El total se calcula solo e incluye el cargo por procesamiento de tarjeta. Al final envías el registro por WhatsApp y pagas con tarjeta de forma segura.",f_academy:"Academia / Club *",f_contact:"Persona de contacto *",f_teams:"Equipos",f_add:"+ Agregar otro equipo",f_total:"Total a pagar",f_send:"Enviar registro por WhatsApp",f_note:"El pago con tarjeta es procesado por Stripe e incluye el cargo por procesamiento de tarjeta (lo paga quien se inscribe). Tu cupo queda confirmado cuando recibimos el pago; si aún no pagas, tu academia queda en lista de espera.",ac_title:'Academias <span class="gold">confirmadas</span>',ac_sub:"Valencia FC Houston ya aseguró su lugar en el Katy Premier Soccer Cup. Cupos limitados por bracket: registra la tuya y entra en la lista.",ac_badge:"Confirmada ✓",strip_title:'Patrocinantes <span class="gold">confirmados</span>',strip_sub:"Las marcas que ya apoyan el torneo, visibles donde cada academia se inscribe.",strip_cta:"Quiero patrocinar →",strip_fixed:"Presentador principal",strip_rotating:"También apoyan",strip_your_brand:"Tu marca aquí",strip_join:"Súmate como patrocinante",strip_available:"Espacio disponible",strip_available_sub:"Tu marca aquí — espacio reservado para el Presentador ($2,500)",sp_conf_title:"Patrocinantes confirmados",sp_badge:"Confirmado ✓",sp_title:"Patrocinantes",sp_sub:"72 equipos, 126 partidos y cientos de familias en Katy durante dos días. Tu marca en cancha, flyer, página del torneo, redes y premiación.",sp1t:"Presentador",sp1:"Nombre junto al torneo, máxima visibilidad en cancha, flyer, página y premiación. Tu logo fijo en la página del torneo, junto a la inscripción.",sp2t:"Cancha",sp2:"Cupos ilimitados: tu marca en cancha durante todo el torneo + página y redes.",sp3t:"Categoría",sp3:"Logo en la página del torneo (rotación), logo en el bracket de tu categoría, mención en la premiación de tu categoría y publicación de confirmado en redes de VKZ Publicidad.",sp4t:"Aliado",sp4:"Presencia en página del torneo y redes sociales.",sp_cta:"Quiero patrocinar",sp_fee:"+ cargo por procesamiento de tarjeta",sp_want:"Quiero patrocinar",sp_note:"El pago de patrocinio es procesado por Stripe e incluye el cargo por procesamiento de tarjeta (lo paga el patrocinante). El Presentador es único: si dos patrocinantes pagan ese plan, se devuelve el pago al segundo.",feb:"febrero",foot1:"Organiza: VKZ Publicidad · Presentado por Juan Fuenmayor",foot2:"Contacto",
-subtotal:"Subtotal inscripción",fee:"Cargo por procesamiento de tarjeta",cat:"Banda de edad",branch:"Rama",boys:"Masculino",girls:"Femenino",remove:"Quitar",team:"Equipo",pay:"Pagar con tarjeta",paypending:"Pago con tarjeta disponible muy pronto — envía tu registro por WhatsApp y te mandamos el enlace de pago.",fill:"Completa academia, contacto, email y WhatsApp antes de enviar.",regmsg:"REGISTRO KATY PREMIER SOCCER CUP",sent:"Registro listo. Se abrió WhatsApp con tu información: solo presiona enviar. Luego paga con los botones de tarjeta para asegurar tu cupo."},
-en:{org:"Organized by: VKZ Publicidad",nav1:"The tournament",nav2:"Categories",nav3:"Registration",nav4:"Sponsors",nav5:"Rules & ages",ru_title:'Rules, ages & <span class="gold">key dates</span>',ru_sub:"The tournament is played by age bands, boys and girls. Read the rules, age table and refund policy before registering your academy.",ru_ages_t:"Age groups by birth date",ru_rules_t:"Tournament rules (summary)",ru_refund_t:"Refund & weather",ru_waiver_t:"Waiver — liability, medical consent & photo/video",ru_waiver_sub:"No player takes the field without a waiver signed by a parent or legal guardian (or by the player if 18 or older). Academies submit waivers with the final roster by February 5, 2027.",kicker:"Elite Youth Showcase · Katy, Texas",date:"Saturday, February 13 & Sunday, February 14, 2027",tag:"Where talent meets opportunity.",venue:"📍 British International School Katy, Texas · U7–U19 boys & girls",presented:"Presented by <b>Juan Fuenmayor</b>, former Venezuela National Team player. Organized by <b>VKZ Publicidad</b>.",cta1:"Register your academy",s1:"Teams",s2:"Matches",s3:"Champions",s4:"Boys & girls",t_title:'The <span class="gold">tournament</span>',t_sub:"Two days of high-level soccer in Katy: 3 guaranteed matches per team, a final for every bracket, and awards on Sunday afternoon.",c1t:"Format",c1a:"U7/U8, U9/U10 and U11/U12 bands: Gold and Silver flights, two brackets of 4 per division, each with its own final.",c1b:"U13/U14, U15/U16 and U17/U19 bands: bracket of 4 per division, 11v11, 2×30 halves.",c1c:"3 guaranteed matches + final.",c2t:"Schedule",c2a:"Saturday 13: 2 games per team.",c2b:"Sunday 14 morning: final group game.",c2c:"Sunday 14 afternoon: finals & awards.",c3t:"Venue",c3a:"British International School Katy, Texas. Large lighted fields (turf and natural grass) plus small-sided fields for younger ages.",c4t:"Who organizes it",c4a:"VKZ Publicidad, presented by Juan Fuenmayor: 11 years with the Venezuela National Team, professional soccer in Europe, and organizer of Leyendas Vinotinto in Houston and Miami.",cat_title:'Categories & <span class="gold">entry fees</span>',cat_sub:"Price per team + card processing fee. Limited spots per bracket: your spot is secured with payment.",per:"/ team",cat1:"5v5 & 7v7 · Gold & Silver flights · 3 matches + final",cat2:"9v9 · Gold & Silver flights · 3 matches + final",cat3:"11v11 · 2×30 · 3 matches + final",reg_title:'Register your <span class="gold">academy</span>',reg_sub:"Add each team with its age band and division. Registration and payment through January 29, 2027. The total calculates automatically and includes the card processing fee. Then send your registration via WhatsApp and pay securely by card.",f_academy:"Academy / Club *",f_contact:"Contact person *",f_teams:"Teams",f_add:"+ Add another team",f_total:"Total due",f_send:"Send registration via WhatsApp",f_note:"Card payment is processed by Stripe and includes the card processing fee (paid by the registrant). Your spot is confirmed once payment is received; until then your academy is on the waitlist.",ac_title:'Confirmed <span class="gold">academies</span>',ac_sub:"Valencia FC Houston has already secured its place in the Katy Premier Soccer Cup. Limited spots per bracket: register yours and join the list.",ac_badge:"Confirmed ✓",strip_title:'Confirmed <span class="gold">sponsors</span>',strip_sub:"The brands already supporting the tournament, visible where every academy registers.",strip_cta:"Become a sponsor →",strip_fixed:"Presenting partner",strip_rotating:"Also supporting",strip_your_brand:"Your brand here",strip_join:"Join as a sponsor",strip_available:"Your brand here",strip_available_sub:"Space available — reserved for the Presenting Partner ($2,500)",sp_conf_title:"Confirmed sponsors",sp_badge:"Confirmed ✓",sp_title:"Sponsors",sp_sub:"72 teams, 126 matches and hundreds of families in Katy over two days. Your brand on the fields, flyer, tournament page, social media and awards.",sp1t:"Presenting Partner",sp1:"Name alongside the tournament, maximum visibility on fields, flyer, page and awards. Your logo fixed on the tournament page, next to registration.",sp2t:"Field Partner",sp2:"Unlimited spots: your brand on the fields all tournament long + page and social media.",sp3t:"Category Partner",sp3:"Logo on the tournament page (in rotation), logo on your category bracket, a mention at your category awards ceremony, and a confirmed-sponsor post on VKZ Publicidad social media.",sp4t:"Ally",sp4:"Presence on the tournament page and social media.",sp_cta:"I want to sponsor",sp_fee:"+ card processing fee",sp_want:"I want to sponsor",sp_note:"Sponsorship payment is processed by Stripe and includes the card processing fee (paid by the sponsor). The Presenting Partner spot is exclusive: if two sponsors pay for that plan, the second payment will be refunded.",feb:"February",foot1:"Organized by: VKZ Publicidad · Presented by Juan Fuenmayor",foot2:"Contact",
-subtotal:"Registration subtotal",fee:"Card processing fee",cat:"Age band",branch:"Division",boys:"Boys",girls:"Girls",remove:"Remove",team:"Team",pay:"Pay by card",paypending:"Card payment coming very soon — send your registration via WhatsApp and we will send you the payment link.",fill:"Please complete academy, contact, email and WhatsApp before sending.",regmsg:"KATY PREMIER SOCCER CUP REGISTRATION",sent:"Registration ready. WhatsApp opened with your information: just press send. Then pay with the card buttons to secure your spot."}
+es:{org:"Organiza: VKZ Publicidad",nav1:"El torneo",nav2:"Categorías",nav3:"Inscripción",nav4:"Patrocinantes",nav5:"Reglas y edades",ru_title:'Reglas, edades y <span class="gold">fechas clave</span>',ru_sub:"El torneo se juega por bandas de edad, masculino y femenino. Lee las reglas, la tabla de edades y la política de reembolso antes de inscribir a tu academia.",ru_ages_t:"Edades por fecha de nacimiento",ru_rules_t:"Reglas del torneo (resumen)",ru_refund_t:"Reembolso y clima",ru_waiver_t:"Waiver — responsabilidad, consentimiento médico y foto/video",ru_waiver_sub:"Ningún jugador entra a la cancha sin waiver firmado por su padre, madre o tutor legal (o por el jugador si tiene 18 años o más). La academia entrega los waivers junto con el roster final hasta el 5 de febrero de 2027.",kicker:"Elite Youth Showcase · Katy, Texas",date:"Sábado 13 y domingo 14 de febrero de 2027",tag:"Donde el talento se encuentra con la oportunidad.",venue:"📍 British International School Katy, Texas · U7–U19 masculino y femenino",presented:"Presentado por <b>Juan Fuenmayor</b>, exjugador de la Selección de Venezuela. Organiza <b>VKZ Publicidad</b>.",cta1:"Registra tu academia",s1:"Equipos",s2:"Partidos",s3:"Campeones",s4:"Masculino y femenino",t_title:'El <span class="gold">torneo</span>',t_sub:"Dos días de fútbol de alto nivel en Katy: 3 partidos garantizados por equipo, final para cada bracket y premiación el domingo en la tarde.",c1t:"Formato",c1a:"Bandas U7/U8, U9/U10 y U11/U12: flights Gold y Silver, dos brackets de 4 por rama, cada uno con su final.",c1b:"Bandas U13/U14, U15/U16 y U17/U19: bracket de 4 por rama, 11v11, tiempos de 2×30.",c1c:"3 partidos garantizados + final.",c2t:"Horario",c2a:"Sábado 13: 2 juegos por equipo.",c2b:"Domingo 14 mañana: último juego de ronda.",c2c:"Domingo 14 tarde: finales y premiación.",c3t:"Sede",c3a:"British International School Katy, Texas. Canchas grandes con luces (sintéticas y natural) y canchas para categorías menores.",c4t:"Quién lo organiza",c4a:"VKZ Publicidad, presentado por Juan Fuenmayor: 11 años en la Selección de Venezuela, fútbol profesional en Europa y organizador de Leyendas Vinotinto en Houston y Miami.",cat_title:'Categorías e <span class="gold">inscripción</span>',cat_sub:"Precio por equipo + cargo por procesamiento de tarjeta. Cupos limitados por bracket: el cupo se asegura con el pago.",per:"/ equipo",cat1:"5v5 y 7v7 · Flights Gold y Silver · 3 partidos + final",cat2:"9v9 · Flights Gold y Silver · 3 partidos + final",cat3:"11v11 · 2×30 · 3 partidos + final",reg_title:'Registra tu <span class="gold">academia</span>',reg_sub:"Agrega cada equipo con su banda de edad y rama. Inscripción y pago hasta el 29 de enero de 2027. El total se calcula solo e incluye el cargo por procesamiento de tarjeta. Firmas electrónicamente el waiver, envías el registro firmado por WhatsApp y pagas con tarjeta de forma segura.",f_academy:"Academia / Club *",f_contact:"Persona de contacto *",f_teams:"Equipos",f_add:"+ Agregar otro equipo",f_total:"Total a pagar",f_send:"1) Enviar registro firmado por WhatsApp",f_note:"El pago con tarjeta es procesado por Stripe e incluye el cargo por procesamiento de tarjeta (lo paga quien se inscribe). Tu cupo queda confirmado cuando recibimos el pago; si aún no pagas, tu academia queda en lista de espera.",ac_title:'Academias <span class="gold">confirmadas</span>',ac_sub:"Valencia FC Houston ya aseguró su lugar en el Katy Premier Soccer Cup. Cupos limitados por bracket: registra la tuya y entra en la lista.",ac_badge:"Confirmada ✓",strip_title:'Patrocinantes <span class="gold">confirmados</span>',strip_sub:"Las marcas que ya apoyan el torneo, visibles donde cada academia se inscribe.",strip_cta:"Quiero patrocinar →",strip_fixed:"Presentador principal",strip_rotating:"También apoyan",strip_your_brand:"Tu marca aquí",strip_join:"Súmate como patrocinante",strip_available:"Espacio disponible",strip_available_sub:"Tu marca aquí — espacio reservado para el Presentador ($2,500)",sp_conf_title:"Patrocinantes confirmados",sp_badge:"Confirmado ✓",sp_title:"Patrocinantes",sp_sub:"72 equipos, 126 partidos y cientos de familias en Katy durante dos días. Tu marca en cancha, flyer, página del torneo, redes y premiación.",sp1t:"Presentador",sp1:"Nombre junto al torneo, máxima visibilidad en cancha, flyer, página y premiación. Tu logo fijo en la página del torneo, junto a la inscripción.",sp2t:"Cancha",sp2:"Cupos ilimitados: tu marca en cancha durante todo el torneo + página y redes.",sp3t:"Categoría",sp3:"Logo en la página del torneo (rotación), logo en el bracket de tu categoría, mención en la premiación de tu categoría y publicación de confirmado en redes de VKZ Publicidad.",sp4t:"Aliado",sp4:"Presencia en página del torneo y redes sociales.",sp_cta:"Quiero patrocinar",sp_fee:"+ cargo por procesamiento de tarjeta",sp_want:"Quiero patrocinar",sp_note:"El pago de patrocinio es procesado por Stripe e incluye el cargo por procesamiento de tarjeta (lo paga el patrocinante). El Presentador es único: si dos patrocinantes pagan ese plan, se devuelve el pago al segundo.",feb:"febrero",foot1:"Organiza: VKZ Publicidad · Presentado por Juan Fuenmayor",foot2:"Contacto",nav0:"Inicio",home_title:'Explora el <span class="gold">torneo</span>',home_sub:"Cada sección tiene su propia página. Elige por dónde empezar:",home_torneo:"Formato, horario, sede y academias confirmadas",home_cat:"Bandas de edad y precios por equipo",home_reglas:"Edades, reglas, reembolso, clima y waiver",home_insc:"Registra tu academia, firma el waiver y paga",home_patr:"Planes para tu marca y patrocinantes confirmados",w_step:"Firma electrónica del waiver",w_title:"✍️ Firma electrónica — waiver, reglas y reembolso",w_sub:"Antes de pagar, el representante de la academia firma electrónicamente la aceptación del waiver, las reglas del torneo y la política de reembolso/clima. Además se compromete a entregar, hasta el 5 de febrero de 2027, el waiver firmado por el padre, madre o tutor de cada jugador. Lee el texto completo en",w_link:"Reglas y edades →",w_name:"Nombre completo de quien firma *",w_role:"Cargo / relación *",w_r1:"Director(a) de la academia",w_r2:"Entrenador(a)",w_r3:"Padre / madre / tutor legal",w_r4:"Otro representante autorizado",w_photo:"Autorización foto/video (se confirma por jugador con los padres)",w_photo_yes:"Sí, autorizo",w_photo_no:"No autorizo",w_photo_parents:"Lo decide cada padre/madre en su waiver",w_date:"Fecha y hora de la firma",w_sign_here:"Firma aquí con el dedo o el mouse *",w_clear:"Borrar firma",w_download:"Descargar copia firmada",w_accept:"Acepto electrónicamente el waiver de responsabilidad, consentimiento médico de emergencia y autorización de imagen de VKZPUBLICIDAD, CORP., las reglas del torneo y la política de reembolso/clima publicados en esta página. Entiendo que mi firma electrónica tiene el mismo efecto que una firma en papel y que ningún jugador entra a la cancha sin el waiver firmado por su padre, madre o tutor legal.",w_step3:"Envía el registro firmado y luego paga",w_need:"Para pagar: completa tus datos, firma el waiver y envía el registro firmado por WhatsApp.",w_signed:"✓ Waiver firmado electrónicamente. Ahora envía el registro por WhatsApp para desbloquear el pago.",w_ready:"✓ Registro firmado enviado. Ya puedes pagar con tarjeta.",w_fill_sign:"Completa tu nombre, dibuja tu firma y marca la aceptación del waiver antes de enviar.",w_waiver_line:"FIRMA ELECTRÓNICA DEL WAIVER",w_signed_by:"Firmado por",w_role_line:"Cargo",w_photo_line:"Foto/video",w_hash:"Huella de evidencia (SHA-256)",w_version:"Texto aceptado: Waiver Katy Premier Soccer Cup v2026-12-20 (reglas, reembolso/clima y waiver publicados en la página)",paylocked:"🔒 Pagar con tarjeta (firma y envía primero)",
+subtotal:"Subtotal inscripción",fee:"Cargo por procesamiento de tarjeta",cat:"Banda de edad",branch:"Rama",boys:"Masculino",girls:"Femenino",remove:"Quitar",team:"Equipo",pay:"2) Pagar con tarjeta",paypending:"Pago con tarjeta disponible muy pronto — envía tu registro por WhatsApp y te mandamos el enlace de pago.",fill:"Completa academia, contacto, email y WhatsApp antes de enviar.",regmsg:"REGISTRO KATY PREMIER SOCCER CUP",sent:"Registro listo. Se abrió WhatsApp con tu información: solo presiona enviar. Luego paga con los botones de tarjeta para asegurar tu cupo."},
+en:{org:"Organized by: VKZ Publicidad",nav1:"The tournament",nav2:"Categories",nav3:"Registration",nav4:"Sponsors",nav5:"Rules & ages",ru_title:'Rules, ages & <span class="gold">key dates</span>',ru_sub:"The tournament is played by age bands, boys and girls. Read the rules, age table and refund policy before registering your academy.",ru_ages_t:"Age groups by birth date",ru_rules_t:"Tournament rules (summary)",ru_refund_t:"Refund & weather",ru_waiver_t:"Waiver — liability, medical consent & photo/video",ru_waiver_sub:"No player takes the field without a waiver signed by a parent or legal guardian (or by the player if 18 or older). Academies submit waivers with the final roster by February 5, 2027.",kicker:"Elite Youth Showcase · Katy, Texas",date:"Saturday, February 13 & Sunday, February 14, 2027",tag:"Where talent meets opportunity.",venue:"📍 British International School Katy, Texas · U7–U19 boys & girls",presented:"Presented by <b>Juan Fuenmayor</b>, former Venezuela National Team player. Organized by <b>VKZ Publicidad</b>.",cta1:"Register your academy",s1:"Teams",s2:"Matches",s3:"Champions",s4:"Boys & girls",t_title:'The <span class="gold">tournament</span>',t_sub:"Two days of high-level soccer in Katy: 3 guaranteed matches per team, a final for every bracket, and awards on Sunday afternoon.",c1t:"Format",c1a:"U7/U8, U9/U10 and U11/U12 bands: Gold and Silver flights, two brackets of 4 per division, each with its own final.",c1b:"U13/U14, U15/U16 and U17/U19 bands: bracket of 4 per division, 11v11, 2×30 halves.",c1c:"3 guaranteed matches + final.",c2t:"Schedule",c2a:"Saturday 13: 2 games per team.",c2b:"Sunday 14 morning: final group game.",c2c:"Sunday 14 afternoon: finals & awards.",c3t:"Venue",c3a:"British International School Katy, Texas. Large lighted fields (turf and natural grass) plus small-sided fields for younger ages.",c4t:"Who organizes it",c4a:"VKZ Publicidad, presented by Juan Fuenmayor: 11 years with the Venezuela National Team, professional soccer in Europe, and organizer of Leyendas Vinotinto in Houston and Miami.",cat_title:'Categories & <span class="gold">entry fees</span>',cat_sub:"Price per team + card processing fee. Limited spots per bracket: your spot is secured with payment.",per:"/ team",cat1:"5v5 & 7v7 · Gold & Silver flights · 3 matches + final",cat2:"9v9 · Gold & Silver flights · 3 matches + final",cat3:"11v11 · 2×30 · 3 matches + final",reg_title:'Register your <span class="gold">academy</span>',reg_sub:"Add each team with its age band and division. Registration and payment through January 29, 2027. The total calculates automatically and includes the card processing fee. Sign the waiver electronically, send the signed registration via WhatsApp, then pay securely by card.",f_academy:"Academy / Club *",f_contact:"Contact person *",f_teams:"Teams",f_add:"+ Add another team",f_total:"Total due",f_send:"1) Send signed registration via WhatsApp",f_note:"Card payment is processed by Stripe and includes the card processing fee (paid by the registrant). Your spot is confirmed once payment is received; until then your academy is on the waitlist.",ac_title:'Confirmed <span class="gold">academies</span>',ac_sub:"Valencia FC Houston has already secured its place in the Katy Premier Soccer Cup. Limited spots per bracket: register yours and join the list.",ac_badge:"Confirmed ✓",strip_title:'Confirmed <span class="gold">sponsors</span>',strip_sub:"The brands already supporting the tournament, visible where every academy registers.",strip_cta:"Become a sponsor →",strip_fixed:"Presenting partner",strip_rotating:"Also supporting",strip_your_brand:"Your brand here",strip_join:"Join as a sponsor",strip_available:"Your brand here",strip_available_sub:"Space available — reserved for the Presenting Partner ($2,500)",sp_conf_title:"Confirmed sponsors",sp_badge:"Confirmed ✓",sp_title:"Sponsors",sp_sub:"72 teams, 126 matches and hundreds of families in Katy over two days. Your brand on the fields, flyer, tournament page, social media and awards.",sp1t:"Presenting Partner",sp1:"Name alongside the tournament, maximum visibility on fields, flyer, page and awards. Your logo fixed on the tournament page, next to registration.",sp2t:"Field Partner",sp2:"Unlimited spots: your brand on the fields all tournament long + page and social media.",sp3t:"Category Partner",sp3:"Logo on the tournament page (in rotation), logo on your category bracket, a mention at your category awards ceremony, and a confirmed-sponsor post on VKZ Publicidad social media.",sp4t:"Ally",sp4:"Presence on the tournament page and social media.",sp_cta:"I want to sponsor",sp_fee:"+ card processing fee",sp_want:"I want to sponsor",sp_note:"Sponsorship payment is processed by Stripe and includes the card processing fee (paid by the sponsor). The Presenting Partner spot is exclusive: if two sponsors pay for that plan, the second payment will be refunded.",feb:"February",foot1:"Organized by: VKZ Publicidad · Presented by Juan Fuenmayor",foot2:"Contact",nav0:"Home",home_title:'Explore the <span class="gold">tournament</span>',home_sub:"Each section has its own page. Choose where to start:",home_torneo:"Format, schedule, venue and confirmed academies",home_cat:"Age bands and entry fees per team",home_reglas:"Ages, rules, refund, weather and waiver",home_insc:"Register your academy, sign the waiver and pay",home_patr:"Plans for your brand and confirmed sponsors",w_step:"Electronic waiver signature",w_title:"✍️ Electronic signature — waiver, rules & refund",w_sub:"Before paying, the academy representative electronically signs acceptance of the waiver, tournament rules and refund/weather policy, and commits to submitting, by February 5, 2027, a waiver signed by each player's parent or legal guardian. Read the full text in",w_link:"Rules & ages →",w_name:"Full name of signer *",w_role:"Role / relationship *",w_r1:"Academy director",w_r2:"Coach",w_r3:"Parent / legal guardian",w_r4:"Other authorized representative",w_photo:"Photo/video authorization (confirmed per player with parents)",w_photo_yes:"Yes, I authorize",w_photo_no:"I do not authorize",w_photo_parents:"Each parent decides on their waiver",w_date:"Signature date & time",w_sign_here:"Sign here with your finger or mouse *",w_clear:"Clear signature",w_download:"Download signed copy",w_accept:"I electronically accept the VKZPUBLICIDAD, CORP. liability waiver, emergency medical consent and image authorization, the tournament rules and the refund/weather policy published on this page. I understand my electronic signature has the same effect as a paper signature and that no player takes the field without a waiver signed by a parent or legal guardian.",w_step3:"Send the signed registration, then pay",w_need:"To pay: complete your details, sign the waiver and send the signed registration via WhatsApp.",w_signed:"✓ Waiver signed electronically. Now send the registration via WhatsApp to unlock payment.",w_ready:"✓ Signed registration sent. You can now pay by card.",w_fill_sign:"Enter your name, draw your signature and check the waiver acceptance before sending.",w_waiver_line:"ELECTRONIC WAIVER SIGNATURE",w_signed_by:"Signed by",w_role_line:"Role",w_photo_line:"Photo/video",w_hash:"Evidence fingerprint (SHA-256)",w_version:"Accepted text: Katy Premier Soccer Cup Waiver v2026-12-20 (rules, refund/weather and waiver published on this page)",paylocked:"🔒 Pay by card (sign & send first)",
+subtotal:"Registration subtotal",fee:"Card processing fee",cat:"Age band",branch:"Division",boys:"Boys",girls:"Girls",remove:"Remove",team:"Team",pay:"2) Pay by card",paypending:"Card payment coming very soon — send your registration via WhatsApp and we will send you the payment link.",fill:"Please complete academy, contact, email and WhatsApp before sending.",regmsg:"KATY PREMIER SOCCER CUP REGISTRATION",sent:"Registration ready. WhatsApp opened with your information: just press send. Then pay with the card buttons to secure your spot."}
 };
 
 /* ============================================================
@@ -450,18 +616,16 @@ function sponsorCard(sp){
 function renderSponsors(){
   const fixed=SPONSORS.filter(sp=>sp.tier==="principal");
   let rotating=SPONSORS.filter(sp=>sp.tier!=="principal");
-  document.getElementById('sponsors-fixed').innerHTML=fixed.length
+  const fixedHTML=fixed.length
     ?fixed.map(sponsorCard).join('')
-    :`<a class="sponsor-card placeholder" href="#patrocinantes"><span class="sponsor-name">${I18N[lang].strip_available}</span><span>${I18N[lang].strip_available_sub}</span></a>`;
-  if(!rotating.length){
-    rotating=[{placeholder:true},{placeholder:true},{placeholder:true}];
-  }
+    :`<a class="sponsor-card placeholder" href="#/patrocinantes"><span class="sponsor-name">${I18N[lang].strip_available}</span><span>${I18N[lang].strip_available_sub}</span></a>`;
+  document.querySelectorAll('.sponsors-fixed').forEach(el=>el.innerHTML=fixedHTML);
+  if(!rotating.length){rotating=[{placeholder:true},{placeholder:true},{placeholder:true}];}
   const blank=`<div class="sponsor-card blank" aria-hidden="true"></div>`;
   const cards=rotating.map(sp=>(sp.placeholder
-    ?`<a class="sponsor-card placeholder" href="#patrocinantes"><span class="sponsor-name">${I18N[lang].strip_your_brand}</span><span>${I18N[lang].strip_join}</span></a>`
+    ?`<a class="sponsor-card placeholder" href="#/patrocinantes"><span class="sponsor-name">${I18N[lang].strip_your_brand}</span><span>${I18N[lang].strip_join}</span></a>`
     :sponsorCard(sp))+blank).join('');
-  // Se duplica la pista (logos + espacios en blanco) para que ruede sin cortes y se note el movimiento.
-  document.getElementById('sponsors-rotating').innerHTML=cards+cards;
+  document.querySelectorAll('.sponsors-rotating').forEach(el=>el.innerHTML=cards+cards);
 }
 function renderSponsorPay(){
  document.querySelectorAll('.sp-paybtn').forEach(el=>{
@@ -473,11 +637,11 @@ function renderSponsorPay(){
  });
 }
 let lang='es';
-function setLang(l){lang=l;document.documentElement.lang=l;document.body.classList.toggle('en',l==='en');
+function setLang(l){lang=l;try{localStorage.setItem('katy-lang',l)}catch(e){}document.documentElement.lang=l;document.body.classList.toggle('en',l==='en');
  document.getElementById('btn-es').classList.toggle('on',l==='es');
  document.getElementById('btn-en').classList.toggle('on',l==='en');
  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(I18N[l][k])el.innerHTML=I18N[l][k];});
- renderTeams(false);updateTotal();renderSponsors();renderSponsorPay();}
+ renderTeams(false);updateTotal();renderSponsors();renderSponsorPay();updateWaiverStatus();updateTitle();}
 let teams=[{cat:'U9/U10',branch:'boys'}];
 function addTeam(){teams.push({cat:'U9/U10',branch:'boys'});renderTeams(true);updateTotal();}
 function removeTeam(i){if(teams.length>1){teams.splice(i,1);renderTeams(true);updateTotal();}}
@@ -499,29 +663,147 @@ function updateTotal(){const{by,total}=totals();
    +`  ·  ${I18N[lang].subtotal}: ${money(total)}  ·  + ${I18N[lang].fee}: ${money(fee)}`;
  const email=document.getElementById('email').value.trim();
  const academy=document.getElementById('academy').value.trim();
+ const unlocked=signatureValid()&&whatsappSent;
  document.getElementById('paybuttons').innerHTML=Object.entries(by).map(([k,n])=>{
    const link=STRIPE_LINKS[k];
+   if(!unlocked){return `<button type="button" class="paybtn locked" onclick="alert(I18N[lang].w_need);document.getElementById('waiver-sign').scrollIntoView({behavior:'smooth'})">${I18N[lang].paylocked} — ${k} × ${n} = ${money(PAY_PRICES[k]*n)}</button>`;}
    if(link){const sep=link.includes('?')?'&':'?';
      const url=`${link}${sep}prefilled_quantity=${n}&client_reference_id=${encodeURIComponent(academy||'katy-premier')}${email?'&prefilled_email='+encodeURIComponent(email):''}`;
      return `<a class="paybtn" href="${url}" target="_blank" rel="noopener">💳 ${I18N[lang].pay} — ${k} × ${n} = ${money(PAY_PRICES[k]*n)}</a>`;}
    return `<button type="button" class="paybtn" onclick="alert('${I18N[lang].paypending}')">${I18N[lang].pay} — ${k} × ${n} = ${money(PAY_PRICES[k]*n)}</button>`;
  }).join('');
 }
-function sendRegistration(){
+async function sendRegistration(){
  const academy=document.getElementById('academy').value.trim(),contact=document.getElementById('contact').value.trim(),
  email=document.getElementById('email').value.trim(),wa=document.getElementById('whatsapp').value.trim();
  if(!academy||!contact||!email||!wa){alert(I18N[lang].fill);return;}
+ if(!signatureValid()){alert(I18N[lang].w_fill_sign);document.getElementById('waiver-sign').scrollIntoView({behavior:'smooth'});return;}
  syncTeams();const{total}=totals();const due=grossUp(total),fee=Math.round((due-total)*100)/100;
+ if(!signedAt)signedAt=new Date().toISOString();
+ const hash=await evidenceHash();
+ const roleSel=document.getElementById('signerRole'),photoSel=document.getElementById('photoChoice');
  const lines=[I18N[lang].regmsg,'',`${I18N[lang].f_academy.replace(' *','')}: ${academy}`,
   `${I18N[lang].f_contact.replace(' *','')}: ${contact}`,`Email: ${email}`,`WhatsApp: ${wa}`,'',
   ...teams.map((t,i)=>`${I18N[lang].team} ${i+1}: ${t.cat} ${t.branch==='boys'?I18N[lang].boys:I18N[lang].girls} — $${PRICES[tier(t.cat)]}`),
-  '',`${I18N[lang].subtotal}: ${money(total)}`,`+ ${I18N[lang].fee}: ${money(fee)}`,`${I18N[lang].f_total}: ${money(due)}`];
+  '',`${I18N[lang].subtotal}: ${money(total)}`,`+ ${I18N[lang].fee}: ${money(fee)}`,`${I18N[lang].f_total}: ${money(due)}`,'',
+  '✍️ '+I18N[lang].w_waiver_line,
+  `${I18N[lang].w_signed_by}: ${document.getElementById('signerName').value.trim()}`,
+  `${I18N[lang].w_role_line}: ${roleSel.options[roleSel.selectedIndex].text}`,
+  `${I18N[lang].w_photo_line}: ${photoSel.options[photoSel.selectedIndex].text}`,
+  `${I18N[lang].w_date}: ${new Date(signedAt).toLocaleString(lang==='es'?'es-US':'en-US')} (${signedAt})`,
+  I18N[lang].w_version,
+  `${I18N[lang].w_hash}: ${hash}`];
  const msg=lines.join('\n');
  const s=document.getElementById('summary');s.style.display='block';s.textContent=msg+'\n\n'+I18N[lang].sent;
+ whatsappSent=true;saveState();updateTotal();updateWaiverStatus();
  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 ['academy','email'].forEach(id=>document.getElementById(id).addEventListener('input',updateTotal));
-renderTeams(false);updateTotal();renderSponsors();renderSponsorPay();
+
+/* ===== Vistas por sección: cada ítem del menú abre su propia página ===== */
+const ROUTES=['inicio','torneo','categorias','reglas','inscripcion','patrocinantes'];
+const TITLES={es:{inicio:'Katy Premier Soccer Cup — 13-14 Feb 2027',torneo:'El torneo — Katy Premier Soccer Cup',categorias:'Categorías — Katy Premier Soccer Cup',reglas:'Reglas y edades — Katy Premier Soccer Cup',inscripcion:'Inscripción — Katy Premier Soccer Cup',patrocinantes:'Patrocinantes — Katy Premier Soccer Cup'},
+en:{inicio:'Katy Premier Soccer Cup — Feb 13-14, 2027',torneo:'The tournament — Katy Premier Soccer Cup',categorias:'Categories — Katy Premier Soccer Cup',reglas:'Rules & ages — Katy Premier Soccer Cup',inscripcion:'Registration — Katy Premier Soccer Cup',patrocinantes:'Sponsors — Katy Premier Soccer Cup'}};
+let currentRoute='inicio';
+function updateTitle(){document.title=TITLES[lang][currentRoute]||TITLES[lang].inicio;}
+function showView(){
+  let h=(location.hash||'').replace(/^#\/?/,'').split('?')[0];
+  if(!ROUTES.includes(h))h='inicio';
+  currentRoute=h;
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.dataset.view===h));
+  document.querySelectorAll('nav a[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===h));
+  updateTitle();window.scrollTo(0,0);
+  if(h==='inscripcion')initSignaturePad();
+}
+window.addEventListener('hashchange',showView);
+
+/* ===== Firma electrónica del waiver ===== */
+let sigDrawn=false,signedAt=null,whatsappSent=false,sigInit=false;
+function signatureValid(){
+  return document.getElementById('signerName').value.trim().length>=3
+    && document.getElementById('waiverAccept').checked && sigDrawn;
+}
+function updateWaiverStatus(){
+  const el=document.getElementById('waiverStatus');if(!el)return;
+  const d=document.getElementById('signDate');
+  if(d)d.value=signedAt?new Date(signedAt).toLocaleString(lang==='es'?'es-US':'en-US'):new Date().toLocaleString(lang==='es'?'es-US':'en-US');
+  if(signatureValid()&&whatsappSent){el.textContent=I18N[lang].w_ready;el.classList.add('ok');}
+  else if(signatureValid()){el.textContent=I18N[lang].w_signed;el.classList.add('ok');}
+  else{el.textContent=I18N[lang].w_need;el.classList.remove('ok');}
+  const dl=document.getElementById('downloadSig');if(dl)dl.disabled=!signatureValid();
+}
+function onSignChange(){
+  if(signatureValid()&&!signedAt)signedAt=new Date().toISOString();
+  if(!signatureValid()){whatsappSent=false;}
+  saveState();updateTotal();updateWaiverStatus();
+}
+function initSignaturePad(){
+  if(sigInit)return;sigInit=true;
+  const c=document.getElementById('sigPad'),ctx=c.getContext('2d');
+  ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#0a1633';
+  let drawing=false,last=null;
+  function pos(e){const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height};}
+  c.addEventListener('pointerdown',e=>{drawing=true;last=pos(e);c.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(last.x+0.1,last.y+0.1);ctx.stroke();sigDrawn=true;});
+  c.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;});
+  ['pointerup','pointercancel'].forEach(ev=>c.addEventListener(ev,()=>{if(drawing){drawing=false;onSignChange();}}));
+  restoreState();
+}
+function clearSignature(){
+  const c=document.getElementById('sigPad');c.getContext('2d').clearRect(0,0,c.width,c.height);
+  sigDrawn=false;signedAt=null;whatsappSent=false;onSignChange();
+}
+async function evidenceHash(){
+  const rec=JSON.stringify({academy:document.getElementById('academy').value.trim(),signer:document.getElementById('signerName').value.trim(),role:document.getElementById('signerRole').value,photo:document.getElementById('photoChoice').value,signedAt,teams,version:'waiver-v2026-12-20',sig:document.getElementById('sigPad').toDataURL()});
+  try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(rec));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}
+  catch(e){return 'no-disponible';}
+}
+async function downloadSignedCopy(){
+  if(!signatureValid())return;
+  if(!signedAt)signedAt=new Date().toISOString();
+  const hash=await evidenceHash();
+  const roleSel=document.getElementById('signerRole'),photoSel=document.getElementById('photoChoice');
+  const html='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Katy Premier Soccer Cup — Waiver firmado</title></head><body style="font-family:Arial,sans-serif;max-width:760px;margin:40px auto;color:#111">'
+   +'<h1>Katy Premier Soccer Cup</h1><h2>Waiver firmado electrónicamente / Electronically signed waiver</h2>'
+   +'<p><b>Academia / Academy:</b> '+document.getElementById('academy').value.trim()+'</p>'
+   +'<p><b>Firmado por / Signed by:</b> '+document.getElementById('signerName').value.trim()+' ('+roleSel.options[roleSel.selectedIndex].text+')</p>'
+   +'<p><b>Foto/video:</b> '+photoSel.options[photoSel.selectedIndex].text+'</p>'
+   +'<p><b>Fecha / Date:</b> '+new Date(signedAt).toLocaleString()+' ('+signedAt+')</p>'
+   +'<p>'+I18N[lang].w_accept+'</p><p>'+I18N[lang].w_version+'</p>'
+   +'<p><b>SHA-256:</b> '+hash+'</p>'
+   +'<p><b>Firma / Signature:</b></p><img style="border:1px solid #ccc;max-width:100%" src="'+document.getElementById('sigPad').toDataURL()+'">'
+   +'</body></html>';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  a.download='katy-premier-waiver-firmado.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+/* Guardar evidencia local para que el pago siga desbloqueado al volver de Stripe */
+function saveState(){
+  try{localStorage.setItem('katy-reg',JSON.stringify({
+    academy:document.getElementById('academy').value,contact:document.getElementById('contact').value,
+    email:document.getElementById('email').value,whatsapp:document.getElementById('whatsapp').value,teams,
+    signerName:document.getElementById('signerName').value,signerRole:document.getElementById('signerRole').value,
+    photoChoice:document.getElementById('photoChoice').value,accept:document.getElementById('waiverAccept').checked,
+    sigDrawn,signedAt,whatsappSent,sig:sigDrawn?document.getElementById('sigPad').toDataURL():''}));}catch(e){}
+}
+function restoreState(){
+  try{const st=JSON.parse(localStorage.getItem('katy-reg')||'null');if(!st)return;
+    ['academy','contact','email','whatsapp','signerName'].forEach(id=>{if(st[id])document.getElementById(id).value=st[id];});
+    if(st.signerRole)document.getElementById('signerRole').value=st.signerRole;
+    if(st.photoChoice)document.getElementById('photoChoice').value=st.photoChoice;
+    document.getElementById('waiverAccept').checked=!!st.accept;
+    if(Array.isArray(st.teams)&&st.teams.length){teams=st.teams;renderTeams(false);}
+    signedAt=st.signedAt||null;whatsappSent=!!st.whatsappSent;
+    if(st.sig){const img=new Image();img.onload=()=>{document.getElementById('sigPad').getContext('2d').drawImage(img,0,0);sigDrawn=true;updateTotal();updateWaiverStatus();};img.src=st.sig;}
+    updateTotal();updateWaiverStatus();
+  }catch(e){}
+}
+['signerName','signerRole','photoChoice','waiverAccept','contact','whatsapp'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',onSignChange);
+  document.getElementById(id).addEventListener('change',onSignChange);
+});
+
+try{const savedLang=localStorage.getItem('katy-lang');if(savedLang==='en'||savedLang==='es')lang=savedLang;}catch(e){}
+setLang(lang);showView();
 </script>
 </body>
 </html>
